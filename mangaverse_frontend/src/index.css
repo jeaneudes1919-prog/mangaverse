@@ -1,0 +1,604 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Inter:wght@400;900&family=Fira+Code&family=Teko:wght@300;700&family=Rajdhani:wght@500;700&family=Cinzel:wght@700&family=Nunito:wght@400;800&family=Audiowide&family=Poppins:ital,wght@0,400;1,900&family=Major+Mono+Display&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* --- 01. NEON DARKMATTER (Le Classique Cyber) --- */
+  :root, [data-theme='neon-darkmatter'] {
+    --bg: 5 5 8; --card: 13 13 22; --text: 255 255 255; --muted: 148 163 184;
+    --primary: 0 243 255; --secondary: 138 43 226; --accent: 255 0 170;
+    --border: 30 30 50; --success: 0 255 157; --warning: 255 204 0; --danger: 255 55 95;
+    --font-heading: 'Orbitron', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-code: 'Fira Code', monospace;
+    --gradient-primary: linear-gradient(135deg, #00f3ff, #8a2be2);
+  }
+
+  html, body {
+    /* Utilise la variable du thème pour le fond de TOUTE la page */
+    background-color: rgb(var(--bg)) !important;
+    color: rgb(var(--text));
+    min-height: 100vh;
+    transition: background-color 0.3s ease;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* --- 02. BLOOD SHINOBI (Sombre & Agressif) --- */
+  [data-theme='blood-shinobi'] {
+    --bg: 10 0 0; --card: 25 2 2; --text: 254 242 242; --muted: 120 113 108;
+    --primary: 220 38 38; --secondary: 0 0 0; --accent: 153 27 27;
+    --border: 69 10 10; --success: 239 68 68; --warning: 251 191 36; --danger: 153 27 27;
+    --font-heading: 'Teko', sans-serif;
+    --font-body: 'Rajdhani', sans-serif;
+    --font-code: 'Consolas', monospace;
+    --gradient-primary: linear-gradient(135deg, #dc2626, #000000);
+  }
+
+  /* --- 03. VAPOR TOKYO (80's Cyberpunk) --- */
+  [data-theme='vapor-tokyo'] {
+    --bg: 15 5 35; --card: 30 10 60; --text: 255 255 255; --muted: 167 139 250;
+    --primary: 255 0 255; --secondary: 0 255 255; --accent: 124 58 237;
+    --border: 76 29 149; --success: 34 211 238; --warning: 250 204 21; --danger: 225 29 72;
+    --font-heading: 'Audiowide', cursive;
+    --font-body: 'Poppins', sans-serif;
+    --font-code: 'Monaco', monospace;
+    --gradient-primary: linear-gradient(135deg, #ff00ff, #00ffff);
+  }
+
+  /* --- 04. ABYSSAL GOLD (Luxe & Profondeur) --- */
+  [data-theme='abyssal-gold'] {
+    --bg: 10 15 25; --card: 20 30 45; --text: 240 235 220; --muted: 148 163 184;
+    --primary: 215 175 90; --secondary: 15 25 40; --accent: 255 215 0;
+    --border: 45 55 75; --success: 16 185 129; --warning: 245 158 11; --danger: 239 68 68;
+    --font-heading: 'Cinzel', serif;
+    --font-body: 'Nunito', sans-serif;
+    --font-code: 'Fira Code', monospace;
+    --gradient-primary: linear-gradient(135deg, #d7af5a, #0f1928);
+  }
+
+  /* --- 05. ACID JUNGLE (Techno-Organique) --- */
+  [data-theme='acid-jungle'] {
+    --bg: 5 10 5; --card: 15 25 15; --text: 210 255 210; --muted: 74 222 128;
+    --primary: 163 230 53; --secondary: 6 78 59; --accent: 34 197 94;
+    --border: 20 50 20; --success: 163 230 53; --warning: 250 204 21; --danger: 220 38 38;
+    --font-heading: 'Major Mono Display', monospace;
+    --font-body: 'Inter', sans-serif;
+    --font-code: 'Courier New', monospace;
+    --gradient-primary: linear-gradient(135deg, #a3e635, #064e3b);
+  }
+
+  /* --- 06. NEON LIGHT (Clean & High-Tech) --- */
+  [data-theme='neon-light'] {
+    --bg: 245 247 250; --card: 255 255 255; --text: 15 23 42; --muted: 100 116 139;
+    --primary: 37 99 235; --secondary: 219 234 254; --accent: 124 58 237;
+    --border: 226 232 240; --success: 22 163 74; --warning: 217 119 6; --danger: 220 38 38;
+    --font-heading: 'Orbitron', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-code: 'Fira Code', monospace;
+  }
+
+  /* --- 07. SAKURA PASTEL (Douceur Anime) --- */
+  [data-theme='sakura-pastel'] {
+    --bg: 255 245 250; --card: 255 255 255; --text: 80 20 40; --muted: 180 140 160;
+    --primary: 244 114 182; --secondary: 251 207 232; --accent: 219 39 119;
+    --border: 252 231 243; --success: 45 212 191; --warning: 251 191 36; --danger: 248 113 113;
+    --font-heading: 'Poppins', sans-serif;
+    --font-body: 'Nunito', sans-serif;
+    --font-code: 'Cascadia Code', monospace;
+  }
+
+  /* --- 08. MECHA HANGAR (Industriel) --- */
+  [data-theme='mecha-hangar'] {
+    --bg: 220 225 230; --card: 235 240 245; --text: 30 40 50; --muted: 100 115 130;
+    --primary: 249 115 22; --secondary: 30 40 50; --accent: 234 88 12;
+    --border: 200 210 220; --success: 22 163 74; --warning: 217 119 6; --danger: 220 38 38;
+    --font-heading: 'Teko', sans-serif;
+    --font-body: 'Rajdhani', sans-serif;
+    --font-code: 'Fira Code', monospace;
+  }
+
+  /* --- 09. MANA ACADEMY (Magie & Fantasy) --- */
+  [data-theme='mana-academy'] {
+    --bg: 245 242 255; --card: 255 255 255; --text: 40 20 90; --muted: 139 92 246;
+    --primary: 124 58 237; --secondary: 237 233 254; --accent: 167 139 250;
+    --border: 230 225 250; --success: 16 185 129; --warning: 245 158 11; --danger: 239 68 68;
+    --font-heading: 'Cinzel', serif;
+    --font-body: 'Poppins', sans-serif;
+    --font-code: 'JetBrains Mono', monospace;
+  }
+
+  /* --- 10. DESERT PUNK (Aventure & Sable) --- */
+  [data-theme='desert-punk'] {
+    --bg: 252 248 230; --card: 245 235 210; --text: 60 40 20; --muted: 160 120 80;
+    --primary: 200 150 50; --secondary: 40 80 90; --accent: 180 100 40;
+    --border: 230 210 180; --success: 40 160 120; --warning: 230 150 30; --danger: 200 60 40;
+    --font-heading: 'Rajdhani', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-code: 'Courier New', monospace;
+  }
+}
+
+body {
+    background-color: rgb(var(--bg));
+    color: rgb(var(--text));
+    font-family: var(--font-body); /* Le corps change avec le thème */
+}
+
+h1, h2, h3, .font-heading {
+    font-family: var(--font-heading) !important; /* Les titres changent avec le thème */
+}
+
+/* Styles globaux avec variables CSS */
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Effet de bruit pour texture gaming */
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity: 0.03;
+}
+
+/* Effet scanline (pour thème cyber) */
+.bg-scanlines {
+  background-image: linear-gradient(
+    to bottom,
+    transparent 50%,
+    rgba(0, 243, 255, 0.03) 50%
+  );
+  background-size: 100% 4px;
+}
+
+/* Classes utilitaires personnalisées */
+@layer utilities {
+  .neon-glow {
+    box-shadow: var(--glow-primary);
+  }
+  
+  .neon-glow-secondary {
+    box-shadow: var(--glow-secondary);
+  }
+  
+  .neon-text {
+    text-shadow: 0 0 10px currentColor;
+  }
+  
+  .card-glass {
+    background: rgba(21, 21, 32, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--color-border);
+  }
+  
+  .avatar-gradient {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  }
+  
+  .avatar-neon {
+    border: 2px solid var(--color-primary);
+    box-shadow: 0 0 15px var(--color-primary);
+  }
+  
+  .avatar-glitch {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .avatar-glitch::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+    transform: translateX(-100%);
+    animation: glitch-slide 3s infinite;
+  }
+  
+  .loading-shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 25%,
+      rgba(255, 255, 255, 0.1) 50%,
+      transparent 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+}
+
+/* Animations */
+@keyframes glitch-slide {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulse-neon {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; box-shadow: 0 0 20px currentColor; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Responsive breakpoints */
+@media (max-width: 640px) {
+  :root {
+    --card-padding: 1rem;
+    --font-size-heading: 1.25rem;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  :root {
+    --card-padding: 1.5rem;
+    --font-size-heading: 1.5rem;
+  }
+}
+
+@media (min-width: 1025px) {
+  :root {
+    --card-padding: 2rem;
+    --font-size-heading: 2rem;
+  }
+}
+
+/* Optimisations pour les préférences de mouvement réduit */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Styles pour le mode compétitif */
+[data-mode='competitive'] * {
+  transition-duration: var(--transition-speed) !important;
+  animation-duration: var(--animation-speed) !important;
+}
+
+/* Styles pour le mode streamer */
+[data-mode='streamer'] .non-essential {
+  opacity: 0.3;
+  filter: blur(1px);
+}
+
+[data-mode='streamer'] .essential-only {
+  opacity: 1;
+  filter: none;
+}
+
+/* Spécificités pour chaque thème */
+[data-theme='neon-darkmatter'] {
+  /* Effets glitch pour ce thème */
+  .glitch-effect:hover {
+    animation: glitch 0.3s linear;
+  }
+}
+
+[data-theme='anime-celestial'] {
+  /* Effets doux et flottants */
+  .float-effect {
+    animation: float 3s ease-in-out infinite;
+  }
+}
+
+[data-theme='valorant-tactical'] {
+  /* Effets nets et précis */
+  .scope-effect:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 2px var(--color-primary);
+  }
+}
+
+/* Skeleton loaders stylés */
+.skeleton-card {
+  background: linear-gradient(90deg, var(--color-card) 25%, var(--color-border) 50%, var(--color-card) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Effets de hover optimisés */
+.hover-scale {
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-scale:hover {
+  transform: scale(1.02);
+}
+
+.hover-glow {
+  transition: box-shadow 0.2s ease;
+}
+
+.hover-glow:hover {
+  box-shadow: var(--glow-primary);
+}
+
+/* Transitions de thème optimisées */
+.theme-transition * {
+  transition: background-color 0.3s ease, 
+              border-color 0.3s ease, 
+              color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+/* === ANIMATIONS 3D AVANCÉES === */
+@layer utilities {
+  /* Transformations 3D de base */
+  .transform-3d {
+    transform-style: preserve-3d;
+  }
+  
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  
+  .perspective-500 {
+    perspective: 500px;
+  }
+  
+  /* Rotations 3D */
+  .rotate-3d-x {
+    transform: rotateX(15deg);
+  }
+  
+  .rotate-3d-y {
+    transform: rotateY(15deg);
+  }
+  
+  .rotate-3d-xy {
+    transform: rotateX(15deg) rotateY(15deg);
+  }
+  
+  /* Cards avec effet 3D au hover */
+  .card-3d {
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+  }
+  
+  .card-3d:hover {
+    transform: translateY(-10px) rotateX(5deg) rotateY(5deg);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25),
+                var(--glow-primary);
+  }
+  
+  /* Effet de flottement 3D */
+  .float-3d {
+    animation: float3d 6s ease-in-out infinite;
+  }
+  
+  /* Boutons 3D pressés */
+  .btn-3d {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 6px 0 rgba(var(--color-primary-rgb), 0.4),
+                0 8px 20px rgba(0, 0, 0, 0.2);
+  }
+  
+  .btn-3d:hover {
+    transform: translateY(2px);
+    box-shadow: 0 4px 0 rgba(var(--color-primary-rgb), 0.4),
+                0 6px 15px rgba(0, 0, 0, 0.2);
+  }
+  
+  .btn-3d:active {
+    transform: translateY(6px);
+    box-shadow: 0 0px 0 rgba(var(--color-primary-rgb), 0.4),
+                0 2px 5px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Avatar 3D rotatif */
+  .avatar-3d {
+    animation: rotate3d 20s linear infinite paused;
+    transform-style: preserve-3d;
+  }
+  
+  .avatar-3d:hover {
+    animation-play-state: running;
+  }
+  
+  /* Effet de profondeur par couches */
+  .depth-layer-1 { transform: translateZ(10px); }
+  .depth-layer-2 { transform: translateZ(20px); }
+  .depth-layer-3 { transform: translateZ(30px); }
+  .depth-layer-4 { transform: translateZ(40px); }
+  .depth-layer-5 { transform: translateZ(50px); }
+  
+  /* Grid 3D interactif */
+  .grid-3d {
+    display: grid;
+    transform-style: preserve-3d;
+    transform: rotateX(60deg) rotateZ(45deg);
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .grid-3d:hover {
+    transform: rotateX(55deg) rotateZ(40deg);
+  }
+  
+  /* Texte avec effet 3D */
+  .text-3d {
+    text-shadow: 
+      1px 1px 0 rgba(var(--color-primary-rgb), 0.2),
+      2px 2px 0 rgba(var(--color-primary-rgb), 0.15),
+      3px 3px 0 rgba(var(--color-primary-rgb), 0.1),
+      4px 4px 0 rgba(var(--color-primary-rgb), 0.05);
+  }
+  
+  /* Hologramme 3D */
+  .hologram-3d {
+    position: relative;
+    background: linear-gradient(
+      45deg,
+      rgba(var(--color-primary-rgb), 0.1) 0%,
+      rgba(var(--color-secondary-rgb), 0.1) 100%
+    );
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(var(--color-primary-rgb), 0.3);
+    box-shadow: 
+      inset 0 0 50px rgba(var(--color-primary-rgb), 0.1),
+      0 0 30px rgba(var(--color-primary-rgb), 0.2);
+    animation: hologramPulse 4s ease-in-out infinite;
+  }
+  
+  /* Notification 3D flottante */
+  .notification-3d {
+    animation: notificationFloat 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+    transform-origin: top center;
+  }
+  
+  /* Loading spinner 3D */
+  .spinner-3d {
+    animation: spin3d 2s linear infinite;
+    transform-style: preserve-3d;
+  }
+}
+
+/* === KEYFRAMES POUR ANIMATIONS 3D === */
+@keyframes float3d {
+  0%, 100% {
+    transform: translateY(0px) rotateX(0deg) rotateY(0deg);
+  }
+  33% {
+    transform: translateY(-20px) rotateX(5deg) rotateY(5deg);
+  }
+  66% {
+    transform: translateY(-10px) rotateX(-5deg) rotateY(-5deg);
+  }
+}
+
+@keyframes rotate3d {
+  0% {
+    transform: rotateY(0deg) rotateX(5deg);
+  }
+  100% {
+    transform: rotateY(360deg) rotateX(5deg);
+  }
+}
+
+@keyframes hologramPulse {
+  0%, 100% {
+    opacity: 0.9;
+    transform: translateZ(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateZ(10px);
+  }
+}
+
+@keyframes notificationFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px) rotateX(90deg) scale(0.8);
+  }
+  70% {
+    transform: translateY(5px) rotateX(0deg) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes spin3d {
+  0% {
+    transform: rotateY(0deg) rotateX(15deg);
+  }
+  100% {
+    transform: rotateY(360deg) rotateX(15deg);
+  }
+}
+
+@keyframes flip3d {
+  0% {
+    transform: perspective(1000px) rotateY(0deg);
+  }
+  50% {
+    transform: perspective(1000px) rotateY(90deg);
+  }
+  100% {
+    transform: perspective(1000px) rotateY(0deg);
+  }
+}
+
+@keyframes wave3d {
+  0%, 100% {
+    transform: translateZ(0) rotateX(0deg);
+  }
+  25% {
+    transform: translateZ(20px) rotateX(5deg);
+  }
+  75% {
+    transform: translateZ(-10px) rotateX(-5deg);
+  }
+}
+
+/* === STYLES SPÉCIFIQUES POUR THÈMES CLAIRS === */
+[data-theme^='neon-light'] .glass-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+[data-theme='anime-pastel'] .avatar-gradient {
+  background: linear-gradient(135deg, 
+    rgba(var(--color-primary-rgb), 0.8), 
+    rgba(var(--color-secondary-rgb), 0.8));
+}
+
+/* === RESPONSIVE 3D === */
+@media (max-width: 768px) {
+  .perspective-1000 {
+    perspective: 500px;
+  }
+  
+  .card-3d:hover {
+    transform: translateY(-5px) rotateX(2deg) rotateY(2deg);
+  }
+  
+  /* Réduire les animations 3D sur mobile */
+  @media (prefers-reduced-motion: reduce) {
+    .float-3d,
+    .avatar-3d,
+    .spinner-3d {
+      animation: none;
+    }
+  }
+}
+
+/* === OPTIMISATIONS PERFORMANCE 3D === */
+.optimize-3d {
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Désactiver les effets 3D en mode compétitif */
+[data-mode='competitive'] .card-3d,
+[data-mode='competitive'] .btn-3d,
+[data-mode='competitive'] .float-3d {
+  transform: none !important;
+  animation: none !important;
+  transition: none !important;
+}
