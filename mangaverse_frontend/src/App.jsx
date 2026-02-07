@@ -19,6 +19,7 @@ import Profile from './pages/Profile';
 import GroupsPage from './pages/GroupsPage';
 import FriendsPage from './pages/FriendsPage'; // <--- 2. NOUVELLE PAGE UNIQUE
 import ChatPage from './pages/ChatPages'; // <--- 3. PAGE DE MESSAGERIE
+import Awaken from './pages/Awaken'; // <--- 4. PAGE D'AWAKENING
 
 function App() {
   return (
@@ -50,6 +51,7 @@ function App() {
                           {/* Général */}
                           <Route path="/dashboard" element={<Dashboard />} />
                           <Route path="/feed" element={<SocialFeed />} />
+                          <Route path="/awaken" element={<Awaken />} />
 
                           {/* Social & Profils */}
                           <Route path="/profile/:id" element={<Profile />} />

@@ -1,37 +1,41 @@
 const db = require('../config/db');
 
+// --- CONFIGURATION DES MONDES DE DÉPART (LE GRAND SCRIPT) ---
+const STARTING_WORLDS = {
+    'Soldat': 1,  // Plaines d'Émeraude
+    'Ombre': 3,   // Vallée des Murmures
+    'Artisan': 4, // Abysses de Fer
+    'Mage': 7     // Forêt de Mana
+};
+
 exports.createCharacter = async (req, res) => {
     const { name, lineage } = req.body;
     const userId = req.user.userId;
 
-    // 1. Validation immédiate (Avant de toucher à la DB)
+    // 1. Validation
     const validLineages = ['Soldat', 'Mage', 'Ombre', 'Artisan'];
-    if (!name || name.length < 3) {
-        return res.status(400).json({ message: "Le nom de l'Éveillé est trop court." });
-    }
-    if (!validLineages.includes(lineage)) {
-        return res.status(400).json({ message: "Lignée inconnue. L'irradiation a échoué." });
-    }
+    if (!name || name.length < 3) return res.status(400).json({ message: "Nom trop court." });
+    if (!validLineages.includes(lineage)) return res.status(400).json({ message: "Lignée inconnue." });
 
     try {
-        // 2. Vérifier si l'utilisateur a déjà un personnage
-        const existingChar = await db.query('SELECT id FROM characters WHERE user_id = $1', [userId]);
-        if (existingChar.rows.length > 0) {
-            return res.status(400).json({ message: "Un Éveillé ne peut avoir qu'une seule forme physique." });
-        }
+        // 2. Vérif doublon
+        const existing = await db.query('SELECT id FROM characters WHERE user_id = $1', [userId]);
+        if (existing.rows.length > 0) return res.status(400).json({ message: "Vous êtes déjà Éveillé." });
 
-        // 3. Début de la transaction
+        // 3. Détermination du Monde de Départ
+        const startWorldId = STARTING_WORLDS[lineage] || 1;
+
         await db.query('BEGIN');
 
-        // 4. Insertion du personnage
+        // 4. Insertion du Personnage (AVEC le monde de départ)
         const charResult = await db.query(
-            'INSERT INTO characters (user_id, name, lineage) VALUES ($1, $2, $3) RETURNING *',
-            [userId, name, lineage]
+            `INSERT INTO characters (user_id, name, lineage, level, current_world_id) 
+             VALUES ($1, $2, $3, 1, $4) RETURNING *`,
+            [userId, name, lineage, startWorldId]
         );
+        const newChar = charResult.rows[0];
 
-        const characterId = charResult.rows[0].id;
-
-        // 5. Calcul des stats initiales
+        // 5. Insertion des Stats
         let stats = { str: 10, vit: 10, int: 10, agi: 10, dex: 10 };
         if (lineage === 'Soldat') { stats.str += 5; stats.vit += 5; }
         else if (lineage === 'Mage') { stats.int += 10; }
@@ -39,41 +43,47 @@ exports.createCharacter = async (req, res) => {
         else if (lineage === 'Artisan') { stats.dex += 10; }
 
         await db.query(
-            'INSERT INTO character_stats (character_id, strength, vitality, intelligence, agility, dexterity) VALUES ($1, $2, $3, $4, $5, $6)',
-            [characterId, stats.str, stats.vit, stats.int, stats.agi, stats.dex]
+            `INSERT INTO character_stats (character_id, strength, vitality, intelligence, agility, dexterity) 
+             VALUES ($1, $2, $3, $4, $5, $6)`,
+            [newChar.id, stats.str, stats.vit, stats.int, stats.agi, stats.dex]
         );
 
-        // 6. Tout est bon, on valide
         await db.query('COMMIT');
 
+        // IMPORTANT : On renvoie l'objet exact que la Navbar attend
         res.status(201).json({
-            message: `Mutation terminée. Bienvenue, ${name}, parmi les ${lineage}s.`,
-            character: charResult.rows[0]
+            message: "Éveil confirmé.",
+            character: newChar 
         });
 
     } catch (err) {
-        // En cas d'erreur (nom déjà pris, etc.), on annule tout
         await db.query('ROLLBACK');
-        console.error("[Character Error]:", err.message);
-        
-        // Gestion spécifique si le nom existe déjà (Contrainte UNIQUE en SQL)
-        if (err.code === '23505') {
-            return res.status(400).json({ message: "Ce nom est déjà gravé dans les archives de l'Archégyre." });
-        }
-        
-        res.status(500).send("Erreur lors de la création du personnage.");
+        console.error(err);
+        if (err.code === '23505') return res.status(400).json({ message: "Ce nom est déjà pris." });
+        res.status(500).send("Erreur lors de la mutation.");
     }
 };
 
-// La fonction getMyIdentityCard est parfaite, rien à changer !
-exports.getMyIdentityCard = async (req, res) => {
+// --- LA CORRECTION MAJEURE EST ICI ---
+exports.getMyCharacter = async (req, res) => {
     try {
-        const card = await db.query('SELECT * FROM identity_card_view WHERE user_id = $1', [req.user.userId]);
-        if (card.rows.length === 0) {
-            return res.status(404).json({ message: "Aucune carte d'identité trouvée. Créez un personnage." });
+        // ON NE PASSE PLUS PAR LA VUE POUR L'INSTANT
+        // On tape directement dans la table 'characters' pour être SÛR d'avoir l'ID, le nom et la lignée.
+        const result = await db.query(
+            'SELECT id, user_id, name, lineage, level, current_world_id FROM characters WHERE user_id = $1', 
+            [req.user.userId]
+        );
+
+        if (result.rows.length === 0) {
+            // Pas de personnage = Pas d'erreur, juste "vide"
+            return res.status(200).json(null);
         }
-        res.json(card.rows[0]);
+
+        // On renvoie l'objet brut. La Navbar va adorer ça.
+        res.json(result.rows[0]);
+
     } catch (err) {
-        res.status(500).send("Erreur lors de la récupération de la carte.");
+        console.error("Erreur récupération perso:", err);
+        res.status(500).send("Erreur serveur.");
     }
 };

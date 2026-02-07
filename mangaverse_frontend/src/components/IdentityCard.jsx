@@ -1,69 +1,95 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Shield, Zap, Brain, Target, Hammer } from 'lucide-react';
-
-const statsIcons = {
-    strength: <Shield className="text-soldat" />,
-    intelligence: <Brain className="text-mage" />,
-    agility: <Zap className="text-aethel" />,
-    dexterity: <Hammer className="text-artisan" />,
-    vitality: <Target className="text-green-500" />
-};
+import { Shield, Star, Zap, Info, Share2, MapPin } from 'lucide-react';
 
 export default function IdentityCard({ data }) {
-    // 1. Protection : Si data n'existe pas, on ne rend rien
-    if (!data) return null;
-
-    // 2. Fallback : Si lineage est null, on met "Inconnu" pour éviter le crash .toLowerCase()
-    const lineage = data.lineage || "Inconnu";
+    const [isFlipped, setIsFlipped] = useState(false);
 
     return (
-        <motion.div 
-            initial={{ scale: 0.8, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            className="relative w-full max-w-sm bg-gray-900 border-2 border-aethel rounded-2xl overflow-hidden shadow-2xl"
+        <div 
+            className="relative w-full aspect-[2/3] cursor-pointer perspective-1000 group"
+            onClick={() => setIsFlipped(!isFlipped)}
         >
-            {/* LIGNE 22 CORRIGÉE : Utilisation de la variable sécurisée lineage */}
-            <div className={`h-24 bg-gradient-to-b from-${lineage.toLowerCase()} to-transparent opacity-30 absolute top-0 w-full`} />
-            
-            <div className="relative p-6 flex flex-col items-center">
-                {/* Avatar avec fallback */}
-                <img 
-                    src={data.avatar_url || 'https://via.placeholder.com/150'} 
-                    alt="Avatar"
-                    className="w-24 h-24 rounded-full border-4 border-dark shadow-lg object-cover bg-black"
-                />
-                
-                <h2 className="text-2xl font-black mt-4 text-white uppercase italic tracking-tighter">
-                    {data.character_name || data.username || "Éveillé"}
-                </h2>
-                
-                <p className="text-sm text-aethel font-mono mb-4 uppercase">
-                    {lineage} — NIV. {data.level || 1}
-                </p>
+            <motion.div
+                initial={false}
+                animate={{ rotateY: isFlipped ? 180 : 0 }}
+                transition={{ duration: 0.7, type: "spring", stiffness: 260, damping: 20 }}
+                className="w-full h-full preserve-3d relative"
+            >
+                {/* --- FACE A (RECTO) : IDENTITÉ --- */}
+                <div className="absolute inset-0 backface-hidden rounded-[2.5rem] overflow-hidden bg-gradient-to-br from-card to-background border-2 border-primary/30 p-1 shadow-2xl">
+                    <div className="h-full w-full rounded-[2.2rem] bg-card/40 relative flex flex-col">
+                        {/* Header de Carte */}
+                        <div className="p-6 flex justify-between items-start">
+                            <div>
+                                <h3 className="text-2xl font-heading font-black italic uppercase text-foreground leading-none">{data.name}</h3>
+                                <p className="text-[8px] font-code text-primary uppercase tracking-widest mt-1 italic">{data.lineage}</p>
+                            </div>
+                            <div className="bg-primary/20 p-2 rounded-xl border border-primary/40">
+                                <span className="font-black italic text-primary">LVL {data.level}</span>
+                            </div>
+                        </div>
 
-                {/* Status Social */}
-                <div className="bg-black/40 p-3 rounded-xl w-full mb-6 border border-white/5 text-center">
-                    <p className="text-xs text-gray-400 italic">
-                        "{data.status_text || 'En attente d\'éveil...'}"
-                    </p>
+                        {/* Avatar Placeholder (3D Look) */}
+                        <div className="flex-1 flex items-center justify-center p-4">
+                            <div className="w-full aspect-square rounded-full border-4 border-primary/20 bg-background/50 relative overflow-hidden group-hover:border-primary/50 transition-colors">
+                                <div className="absolute inset-0 bg-manga-grid opacity-20" />
+                                <div className="absolute inset-0 flex items-center justify-center">
+                                    <Star size={80} className="text-primary opacity-20 animate-pulse" />
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Footer de Carte */}
+                        <div className="p-6 bg-primary/5 border-t border-primary/10 flex justify-between items-center">
+                            <div className="flex items-center gap-2">
+                                <MapPin size={12} className="text-primary" />
+                                <span className="text-[8px] font-black uppercase text-muted truncate max-w-[100px]">M-ID: {data.current_world_id}</span>
+                            </div>
+                            <Info size={16} className="text-muted" />
+                        </div>
+                    </div>
                 </div>
 
-                {/* Statistiques avec valeurs par défaut */}
-                <div className="grid grid-cols-2 gap-4 w-full text-xs font-bold uppercase tracking-widest">
-                    <div className="flex items-center gap-2 text-gray-400">
-                        {statsIcons.strength} <span>STR: {data.strength || 0}</span>
+                {/* --- FACE B (VERSO) : STATS & EXPLOITS --- */}
+                <div 
+                    className="absolute inset-0 backface-hidden rounded-[2.5rem] overflow-hidden bg-gradient-to-br from-primary/20 to-card border-2 border-primary/50 p-6 shadow-2xl flex flex-col"
+                    style={{ transform: 'rotateY(180deg)' }}
+                >
+                    <h4 className="font-heading italic font-black text-primary text-xl uppercase mb-6 border-b border-primary/20 pb-2">Technical_Specs</h4>
+                    
+                    <div className="space-y-6 flex-1">
+                        <StatItem label="Expérience" current={data.experience} max={1000} color="bg-primary" />
+                        <StatItem label="Aethel Orbs" current={data.aethel_orbs} max={5000} color="bg-warning" />
+                        
+                        <div className="pt-4 space-y-2">
+                            <p className="text-[8px] font-black text-muted uppercase">Derniers Exploits</p>
+                            <div className="p-3 bg-background/40 rounded-xl border border-border/50 text-[9px] font-code italic">
+                                 [SYSTEM] Synchronisation réussie au Secteur d'Éveil.
+                            </div>
+                        </div>
                     </div>
-                    <div className="flex items-center gap-2 text-gray-400">
-                        {statsIcons.intelligence} <span>INT: {data.intelligence || 0}</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-gray-400">
-                        {statsIcons.agility} <span>AGI: {data.agility || 0}</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-gray-400">
-                        {statsIcons.vitality} <span>VIT: {data.vitality || 0}</span>
-                    </div>
+
+                    <button className="mt-auto w-full py-3 bg-primary text-background rounded-xl font-black uppercase text-[10px] flex items-center justify-center gap-2">
+                        <Share2 size={12} /> Exporter_Identity
+                    </button>
                 </div>
+            </motion.div>
+        </div>
+    );
+}
+
+function StatItem({ label, current, max, color }) {
+    const percentage = Math.min((current / max) * 100, 100);
+    return (
+        <div className="space-y-2">
+            <div className="flex justify-between text-[8px] font-black uppercase italic">
+                <span>{label}</span>
+                <span className="text-primary">{current} / {max}</span>
             </div>
-        </motion.div>
+            <div className="w-full h-1.5 bg-background rounded-full overflow-hidden">
+                <motion.div initial={{width:0}} animate={{width: `${percentage}%`}} className={`h-full ${color} shadow-neon-sm`} />
+            </div>
+        </div>
     );
 }

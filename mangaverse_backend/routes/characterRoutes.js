@@ -6,7 +6,7 @@ const authMiddleware = require('../middleware/authMiddleware');
 // Route protégée pour créer son perso
 router.post('/create', authMiddleware, characterController.createCharacter);
 
-// Route pour récupérer sa carte d'identité
-router.get('/me', authMiddleware, characterController.getMyIdentityCard);
+// --- CORRECTION ICI ---
+router.get('/me', authMiddleware, characterController.getMyCharacter);
 
 module.exports = router;
